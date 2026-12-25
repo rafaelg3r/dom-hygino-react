@@ -1,0 +1,457 @@
+.pagina {
+  --topo: 7.6rem; /* navbar fixa */
+  --lado: min(66vh, 41vw);
+  --chega: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: 43vw minmax(0, 1fr);
+  min-height: max(100dvh, 68rem);
+  padding-top: var(--topo);
+}
+
+/* ---------- boi ---------- */
+.ladoBoi {
+  position: sticky; /* texto comprido em tela baixa rola; o boi e as setas ficam */
+  top: var(--topo);
+  z-index: 1;
+  height: calc(100dvh - var(--topo));
+  min-height: 60rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 4rem;
+}
+.boi {
+  flex: 1;
+  width: 48vw;
+  min-height: 0;
+  margin-left: -2.5vw;
+  align-self: start;
+}
+.dica {
+  font-size: 1.6rem;
+  color: var(--semi-white-70);
+  pointer-events: none;
+}
+.passos {
+  display: flex;
+  align-items: stretch;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+}
+.passos button,
+.todos button,
+.produtos button {
+  min-height: 4.8rem;
+  border: 0.1rem solid var(--card);
+  border-radius: 0.4rem;
+  background-color: var(--dark-grey);
+  color: var(--semi-white);
+  font-family: var(--barlow-font);
+  font-size: 1.7rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.passos button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 17rem;
+}
+.passos .abrirTodos {
+  width: 4.8rem;
+}
+.passos svg {
+  flex: none;
+  transition: transform 0.3s var(--chega);
+}
+.passos button:first-child:hover svg {
+  transform: translateX(-0.4rem);
+}
+.passos button:last-child:hover svg {
+  transform: translateX(0.4rem);
+}
+.passos button:hover,
+.todos button:hover,
+.produtos button:hover {
+  border-color: var(--pink-red);
+}
+.passos button:active,
+.todos button:active,
+.produtos button:active {
+  background-color: var(--pink-grey);
+}
+.todos button[aria-pressed="true"],
+.produtos button[aria-pressed="true"] {
+  border-color: var(--pink-red);
+  background-color: #b82936;
+  color: #fff;
+}
+
+.todos {
+  position: fixed;
+  inset: auto auto 14rem 21.5vw;
+  width: 44rem;
+  max-width: calc(100vw - 3.2rem);
+  padding: 1.6rem;
+  border: 0.1rem solid var(--card);
+  border-radius: 0.6rem;
+  background-color: var(--semi-black);
+  box-shadow: 0 2rem 6rem rgba(0, 0, 0, 0.7);
+  list-style: none;
+  translate: -50% 2rem;
+  opacity: 0;
+  transition:
+    translate 0.35s var(--chega),
+    opacity 0.2s ease,
+    overlay 0.35s allow-discrete,
+    display 0.35s allow-discrete;
+}
+.todos:popover-open {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  translate: -50% 0;
+  opacity: 1;
+}
+@starting-style {
+  .todos:popover-open {
+    translate: -50% 2rem;
+    opacity: 0;
+  }
+}
+.todos button {
+  width: 100%;
+  font-size: 1.6rem;
+}
+
+/* ---------- carne ---------- */
+.ladoCarne {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 4rem 4rem 4rem 2vw;
+}
+.cabeca,
+.texto {
+  position: relative;
+  z-index: 2;
+}
+.titulo {
+  font-size: min(calc(16rem - 3.6rem * var(--linhas)), 15vh, calc(80vw / var(--n)));
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--semi-white);
+}
+.linhaTitulo {
+  display: block;
+  font-family: inherit; /* o global.css põe Barlow em todo span */
+  white-space: nowrap;
+}
+.linhaTitulo span {
+  display: inline-block;
+  font-family: inherit;
+  animation: letra 0.7s var(--chega) both;
+  animation-delay: calc(var(--i) * 26ms);
+}
+@keyframes letra {
+  from {
+    opacity: 0;
+    transform: translateX(1.6em) skewX(-18deg);
+  }
+}
+.soLeitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.resumo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1.6rem 4rem;
+  margin-top: 1.6rem;
+  animation: daDireita 0.7s 0.16s var(--chega) both;
+}
+.resumo p {
+  font-size: 2.2rem;
+  font-weight: 500;
+}
+@keyframes daDireita {
+  from {
+    opacity: 0;
+    transform: translateX(12rem);
+  }
+}
+.nivel span {
+  display: block;
+  margin-bottom: 0.8rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--semi-white-70);
+}
+.nivel div {
+  display: flex;
+  gap: 0.3rem;
+}
+.nivel i {
+  width: 2.6rem;
+  height: 0.7rem;
+  background-color: var(--pink-grey);
+}
+.nivel i[data-cheio="true"]::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background-color: var(--pink-red);
+  transform-origin: left;
+  animation: encher 0.35s var(--chega) both;
+  animation-delay: calc(0.4s + var(--i) * 70ms);
+}
+@keyframes encher {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.palcoCarne {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.faixa {
+  position: absolute;
+  inset: 0 -4rem 0 auto;
+  width: 52vw;
+  background-color: #3d0d14;
+  clip-path: polygon(80% 0, 100% 0, 100% 100%, 40% 100%);
+}
+.profundidade {
+  position: absolute;
+  left: 91vw;
+  top: 71%;
+}
+.carne {
+  position: absolute;
+  translate: -50% -50%;
+  will-change: transform;
+}
+.carne img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3rem 3rem rgba(0, 0, 0, 0.55));
+}
+
+/* ---------- texto ---------- */
+.texto {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 1.6rem;
+  width: min(44rem, 26vw);
+}
+.linhas,
+.produtos {
+  display: flex;
+  gap: 0.8rem;
+}
+.linhas button {
+  width: 7.2rem;
+  height: 4.8rem;
+  overflow: hidden;
+  border: 0.1rem solid var(--light-grey);
+  border-radius: 0.4rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.linhas img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.linhas button:hover {
+  border-color: var(--pink-red);
+}
+.linhas button[aria-pressed="true"] {
+  border-color: var(--pink-red);
+  outline: 0.2rem solid var(--pink-red);
+}
+.produtos {
+  position: relative;
+  max-width: 100%;
+  padding: 0 2.4rem 0.8rem 0;
+  mask-image: linear-gradient(to left, transparent, #000 2.4rem);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--light-grey) transparent;
+}
+.produtos button {
+  min-height: 4rem;
+  padding: 0 1.2rem;
+  font-size: 1.6rem;
+}
+.sobe > *,
+.dicas > * {
+  animation: sobe 0.75s var(--chega) both;
+}
+.sobe > :first-child {
+  animation-delay: 0.12s;
+}
+.dicas > :first-child {
+  animation-delay: 0.2s;
+}
+.dicas > :last-child {
+  animation-delay: 0.28s;
+}
+@keyframes sobe {
+  from {
+    opacity: 0;
+    transform: translateY(9rem);
+  }
+}
+.descricao {
+  font-size: 1.8rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.dicas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.dicas dt {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.6rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+.dicas svg {
+  color: var(--pink-red);
+}
+.dicas dd {
+  font-size: 1.6rem;
+  line-height: 1.45;
+  color: var(--semi-white-70);
+}
+.lojas {
+  margin-top: 0.8rem;
+}
+
+.pagina button:focus-visible {
+  outline: 0.2rem solid var(--semi-white);
+  outline-offset: 0.2rem;
+}
+
+/* níveis descem uma linha para não encostar na ponta da carne */
+@media (max-width: 1300px) {
+  .resumo {
+    column-gap: 2.4rem;
+  }
+  .resumo p {
+    width: 100%;
+  }
+}
+
+/* ---------- boi em cima, carne embaixo ---------- */
+@media (max-width: 1024px) {
+  .pagina {
+    --lado: min(74vw, 56rem);
+    display: block;
+    min-height: 0;
+  }
+  .ladoBoi {
+    position: relative;
+    top: 0;
+    height: auto;
+    min-height: 0;
+    padding: 0 1.6rem;
+  }
+  .boi {
+    flex: none;
+    width: 100%;
+    height: clamp(26rem, 66vw, 56rem);
+    margin-left: 0;
+  }
+  .passos {
+    width: 100%;
+    max-width: 48rem;
+  }
+  .passos button:not(.abrirTodos) {
+    flex: 1;
+    width: 0;
+  }
+  .todos {
+    inset: auto auto 1.6rem 50%;
+  }
+  .ladoCarne {
+    gap: 0;
+    padding: 3.2rem 0 6rem;
+  }
+  .cabeca,
+  .texto {
+    padding: 0 2rem;
+  }
+  .titulo {
+    font-size: min(9.6rem, calc(140vw / var(--n)));
+  }
+  .palcoCarne {
+    position: relative;
+    inset: auto;
+    height: calc(var(--lado) * 1.24);
+  }
+  .faixa {
+    inset: 0 0 0 auto;
+    width: 86%;
+    clip-path: polygon(100% 0, 100% 100%, 12% 100%);
+  }
+  .profundidade {
+    left: 64%;
+    top: 52%;
+  }
+  .texto {
+    width: 100%;
+    max-width: 62rem;
+    margin-top: 2.4rem;
+  }
+  .lojas,
+  .lojas button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linhaTitulo span,
+  .resumo,
+  .nivel i::before,
+  .sobe > *,
+  .dicas > * {
+    animation: aparece 0.2s ease both;
+  }
+  .todos,
+  .passos svg {
+    transition: none;
+  }
+}
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
