@@ -22,7 +22,7 @@ import picanhaNovImg from "../assets/menu/carnes/NOVILHO/picanha-nov.png";
 import maminhaNovImg from "../assets/menu/carnes/NOVILHO/maminha-nov.png";
 import vazioBifeNovImg from "../assets/menu/carnes/NOVILHO/vazio-bife-nov.png";
 import vazioLargoNovImg from "../assets/menu/carnes/NOVILHO/vazio-nov.png";
-import fileMignonNovImg from "../assets/menu/carnes/NOVILHO/file-m-nov.png";
+import fileMignonNovImg from "../assets/menu/carnes/NOVILHO/file-M-nov.png";
 import entrecotNovImg from "../assets/menu/carnes/NOVILHO/entrecot-nov.png";
 import chorizoNovImg from "../assets/menu/carnes/NOVILHO/bife-de-chorizo-nov.png";
 import bananinhaNovImg from "../assets/menu/carnes/NOVILHO/bananinha-nov.png";

@@ -21,6 +21,9 @@
       src="https://www.googletagmanager.com/gtag/js?id=G-3J6BD29QSN"
     ></script>
     <script>
+      // prévias (Vercel, localhost) não contam no Analytics do cliente
+      if (!/(^|\.)domhygino\.com\.br$/.test(location.hostname))
+        window["ga-disable-G-3J6BD29QSN"] = true;
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
